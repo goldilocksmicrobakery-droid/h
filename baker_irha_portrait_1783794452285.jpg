@@ -1,0 +1,79 @@
+import React, { useState } from 'react';
+import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { FAQS } from '../data';
+
+export const FaqSection: React.FC = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      {/* Title block */}
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <p className="text-xs uppercase font-mono tracking-[0.25em] text-brand-honey font-bold">Frequently Asked</p>
+        <h2 className="font-serif text-4xl text-brand-cocoa font-bold tracking-tight mt-2">
+          Baking & Pre-Order FAQs
+        </h2>
+        <div className="h-1 w-20 bg-brand-peach mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div className="space-y-4">
+        {FAQS.map((faq, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <div
+              key={index}
+              className="bg-white border border-brand-peach/20 rounded-2xl overflow-hidden shadow-2xs hover:shadow-xs transition-shadow duration-300"
+            >
+              <button
+                onClick={() => toggleFaq(index)}
+                className="w-full flex items-center justify-between p-6 text-left focus:outline-hidden"
+              >
+                <div className="flex items-center space-x-3.5 pr-4">
+                  <HelpCircle className="w-5 h-5 text-brand-honey flex-shrink-0" />
+                  <span className="font-serif font-bold text-brand-cocoa text-sm sm:text-base leading-snug">
+                    {faq.question}
+                  </span>
+                </div>
+                <div>
+                  {isOpen ? (
+                    <ChevronUp className="w-5 h-5 text-brand-cocoa/50" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-brand-cocoa/50" />
+                  )}
+                </div>
+              </button>
+
+              <div
+                className={`transition-all duration-300 ease-in-out ${
+                  isOpen ? 'max-h-60 border-t border-brand-peach/10 bg-brand-light-peach/15' : 'max-h-0 overflow-hidden'
+                }`}
+              >
+                <div className="p-6 text-brand-cocoa/80 text-sm leading-relaxed font-light">
+                  {faq.answer}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Trust Badge */}
+      <div className="mt-16 text-center border border-brand-peach/20 bg-brand-light-peach/30 rounded-3xl p-8 max-w-2xl mx-auto">
+        <h4 className="font-serif text-lg font-bold text-brand-cocoa">Still have a question?</h4>
+        <p className="text-brand-cocoa/75 text-xs mt-2 leading-relaxed">
+          Irha is always experimenting with custom menus and sweet orders. If you need a customized allergen substitute, bulk corporate orders, or specific shapes, feel free to text us!
+        </p>
+        <button
+          onClick={() => window.open('https://wa.me/923000000000', '_blank', 'noreferrer')}
+          className="mt-5 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-cocoa hover:bg-brand-honey text-white text-xs font-semibold transition-colors duration-300"
+        >
+          Message Irha on WhatsApp
+        </button>
+      </div>
+    </div>
+  );
+};

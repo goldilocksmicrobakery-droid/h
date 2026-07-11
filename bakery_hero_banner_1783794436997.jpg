@@ -1,0 +1,210 @@
+import React, { useState } from 'react';
+import { Star, MessageSquare, ThumbsUp, CheckCircle, PenTool } from 'lucide-react';
+import { REVIEWS } from '../data';
+
+export const ReviewsSection: React.FC = () => {
+  const [reviewsList, setReviewsList] = useState(REVIEWS);
+  const [name, setName] = useState('');
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  const [product, setProduct] = useState('Signature Classic Sourdough Loaf');
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const productOptions = [
+    'Signature Classic Sourdough Loaf',
+    'Chocolatechip Nutella Cookie',
+    'Dark Chocolate Pistachio Cream Brownie',
+    'Sourdough Braided Challah',
+    'Gourmet Pecan Fudge Pie',
+    'NYC Chocolate Chunk Cookie',
+  ];
+
+  const handleSubmitReview = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !comment) return;
+
+    const newReview = {
+      id: 'r-' + Date.now(),
+      name,
+      rating,
+      date: new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }),
+      comment,
+      product,
+    };
+
+    setReviewsList([newReview, ...reviewsList]);
+    setName('');
+    setRating(5);
+    setComment('');
+    setIsSuccess(true);
+    setTimeout(() => setIsSuccess(false), 4000);
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      {/* Title block */}
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <p className="text-xs uppercase font-mono tracking-[0.25em] text-brand-honey font-bold">Client Testimonials</p>
+        <h2 className="font-serif text-4xl text-brand-cocoa font-bold tracking-tight mt-2">
+          Customer Love & Feedback
+        </h2>
+        <div className="h-1 w-20 bg-brand-peach mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Reviews List */}
+        <div className="lg:col-span-7 space-y-6">
+          <h3 className="font-serif text-xl font-bold text-brand-cocoa flex items-center space-x-2">
+            <MessageSquare className="w-5 h-5 text-brand-honey" />
+            <span>Latest Reviews ({reviewsList.length})</span>
+          </h3>
+
+          <div className="space-y-4">
+            {reviewsList.map((review) => (
+              <div
+                key={review.id}
+                className="bg-white p-6 rounded-2xl border border-brand-peach/20 shadow-2xs hover:shadow-xs transition-shadow duration-200"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    {/* Placeholder Avatar */}
+                    <div className="h-10 w-10 rounded-full bg-brand-peach/25 flex items-center justify-center font-bold text-brand-cocoa font-serif uppercase">
+                      {review.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 className="font-serif font-bold text-sm text-brand-cocoa">{review.name}</h4>
+                      <span className="text-[10px] text-brand-cocoa/40 font-mono">{review.date}</span>
+                    </div>
+                  </div>
+
+                  {/* Rating Stars */}
+                  <div className="flex text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 fill-current ${
+                          i < review.rating ? 'text-amber-400' : 'text-gray-200'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Baked item link */}
+                <span className="inline-flex items-center px-2 py-0.5 mt-3 rounded-md bg-brand-light-peach border border-brand-peach/15 text-[10px] font-mono font-medium text-brand-cocoa/85">
+                  ✓ Verified Pre-Order: {review.product}
+                </span>
+
+                <p className="mt-4 text-brand-cocoa/80 text-sm leading-relaxed italic">
+                  "{review.comment}"
+                </p>
+
+                <div className="mt-4 pt-3 border-t border-brand-peach/10 flex items-center space-x-4 text-brand-cocoa/55 text-xs">
+                  <button className="flex items-center space-x-1.5 hover:text-brand-honey transition-colors">
+                    <ThumbsUp className="w-4 h-4" />
+                    <span>Helpful (1)</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Leave a Review Form */}
+        <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-brand-peach/30 shadow-xs sticky top-28">
+          <h3 className="font-serif text-lg text-brand-cocoa font-bold border-b border-brand-peach/15 pb-2 flex items-center space-x-2">
+            <PenTool className="w-5 h-5 text-brand-honey" />
+            <span>Leave Your Review</span>
+          </h3>
+
+          <form onSubmit={handleSubmitReview} className="mt-6 space-y-4">
+            {isSuccess && (
+              <div className="flex items-center space-x-2 p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-800 text-xs font-medium animate-fade-in">
+                <CheckCircle className="w-4 h-4 text-emerald-500" />
+                <span>Thank you! Your review has been added successfully.</span>
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <label className="block text-xs uppercase font-mono tracking-wider text-brand-cocoa/60 font-semibold">
+                Your Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full px-4 py-3 rounded-xl border border-brand-peach/25 bg-brand-light-peach/20 text-brand-cocoa text-xs focus:outline-hidden focus:border-brand-honey transition-colors"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs uppercase font-mono tracking-wider text-brand-cocoa/60 font-semibold">
+                Rating
+              </label>
+              <div className="flex space-x-1.5">
+                {[1, 2, 3, 4, 5].map((starValue) => (
+                  <button
+                    key={starValue}
+                    type="button"
+                    onClick={() => setRating(starValue)}
+                    className="p-1 hover:scale-110 transition-transform"
+                  >
+                    <Star
+                      className={`w-6 h-6 ${
+                        starValue <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs uppercase font-mono tracking-wider text-brand-cocoa/60 font-semibold">
+                Which bake did you order?
+              </label>
+              <select
+                value={product}
+                onChange={(e) => setProduct(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-brand-peach/25 bg-brand-light-peach/20 text-brand-cocoa text-xs focus:outline-hidden focus:border-brand-honey transition-colors"
+              >
+                {productOptions.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs uppercase font-mono tracking-wider text-brand-cocoa/60 font-semibold">
+                Your Experience / Review *
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Describe your baking experience with Goldilocks... How was the crumb, flavor, or delivery?"
+                className="w-full px-4 py-3 rounded-xl border border-brand-peach/25 bg-brand-light-peach/20 text-brand-cocoa text-xs focus:outline-hidden focus:border-brand-honey transition-colors resize-none text-left"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3 px-6 rounded-xl bg-brand-cocoa hover:bg-brand-honey text-white text-xs font-semibold transition-colors duration-300 shadow-xs cursor-pointer"
+            >
+              Submit Review
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
